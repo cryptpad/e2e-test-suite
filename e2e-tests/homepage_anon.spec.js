@@ -96,18 +96,19 @@ test('anon - home page - project website', async ({ page }) => {
   }
 });
 
-test('anon - home page - donate', async ({ page }) => {
-  try {
-    await fileActions.homePageButton('Donate').waitFor();
-    const pagePromise = page.waitForEvent('popup');
-    await fileActions.homePageButton('Donate').click();
-    const page1 = await pagePromise;
-    await expect(page1).toHaveURL('https://opencollective.com/cryptpad/contribute?hostname=opencollective.com');
-    await fileActions.toSuccess('Can navigate from home page to donation website');
-  } catch (e) {
-    await fileActions.toFailure(e, 'Can\'t navigate from home page to donation website');
-  }
-});
+// XXX - this is now switched off by default in admin panel under 'crowdfunding campaigns'
+// test('anon - home page - donate', async ({ page }) => {
+//   try {
+//     await fileActions.homePageButton('Donate').waitFor();
+//     const pagePromise = page.waitForEvent('popup');
+//     await fileActions.homePageButton('Donate').click();
+//     const page1 = await pagePromise;
+//     await expect(page1).toHaveURL('https://opencollective.com/cryptpad/contribute?hostname=opencollective.com');
+//     await fileActions.toSuccess('Can navigate from home page to donation website');
+//   } catch (e) {
+//     await fileActions.toFailure(e, 'Can\'t navigate from home page to donation website');
+//   }
+// });
 
 test('anon - home page - translation', async ({ page }) => {
   try {

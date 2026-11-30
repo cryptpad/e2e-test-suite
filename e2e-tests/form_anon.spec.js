@@ -492,7 +492,8 @@ test('anon - form - make a copy', async ({ page }) => {
     await fileActions.optionPlaceholder('Option 1').fill('Surf');
     await fileActions.optionPlaceholder('Option 2').click();
     await fileActions.optionPlaceholder('Option 2').fill('Cinema');
-    await fileActions.mainFrame.getByRole('button', { name: 'Preview form', exact: true }).click();
+    await fileActions.previewForm.click();
+    await fileActions.continue.click();
     await fileActions.filemenuClick(mobile);
     const [page1] = await Promise.all([
       page.waitForEvent('popup'),

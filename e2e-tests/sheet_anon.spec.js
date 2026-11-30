@@ -32,8 +32,8 @@ test('anon - sheet - input text', async ({ page, context }) => {
   }
 });
 
+
 test('anon - sheet - make a copy', async ({ page, context }) => {
-  // test.skip(mobile, 'mobile incompatibility with evaluating 2nd window text content');
 
   try {
     await fileActions.docEditor.click({ force: true });
@@ -41,31 +41,34 @@ test('anon - sheet - make a copy', async ({ page, context }) => {
     await fileActions.docEditor.dispatchEvent('select');
 
     await fileActions.docEditorInput.fill('test text');
-
     expect(await fileActions.docEditorInput.inputValue()).toContain('test text');
-    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter'); 
+    await expect(fileActions.fileSaved).toBeHidden({ timeout: 10000 }).catch(() => {});
+    await expect(fileActions.fileSaved).toBeVisible({ timeout: 30000 });
+    await page.waitForTimeout(1000); 
 
     await fileActions.filemenuClick(mobile);
     const [page1] = await Promise.all([
       page.waitForEvent('popup'),
-      await fileActions.filecopy.click()
+      fileActions.filecopy.click(),
     ]);
 
     await expect(page1).toHaveURL(new RegExp(`^${url}/sheet`), { timeout: 100000 });
     fileActions1 = new FileActions(page1);
-
     await fileActions1.fileSaved.waitFor();
-    await page1.waitForTimeout(1000);
-    if (await fileActions.dismissButton.isVisible()) {
-      await fileActions.dismissButton.click();
-    }
-    await fileActions1.docEditor.click({ force: true });
-    await page1.waitForTimeout(1000);
 
-    await page1.keyboard.press('Control+A');
-    await page1.keyboard.press('Control+C');
-    const clipboardText = await page1.evaluate(() => navigator.clipboard.readText());
-    expect(clipboardText.trim()).toContain('test text');
+    if (await fileActions1.dismissButton.isVisible()) {
+      await fileActions1.dismissButton.click();
+    }
+
+    await page1.bringToFront();
+    await expect(async () => {
+      await fileActions1.docEditor.click({ force: true });
+      await page1.keyboard.press('Control+A');
+      await page1.keyboard.press('Control+C');
+      const clipboardText = await page1.evaluate(() => navigator.clipboard.readText());
+      expect(clipboardText.trim()).toContain('test text');
+    }).toPass({ timeout: 30000, intervals: [1000, 2000, 5000] });
 
     await fileActions.toSuccess('Can make a copy of Sheet document');
   } catch (e) {

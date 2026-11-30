@@ -149,6 +149,8 @@ export class FileActions {
     this.codeToolbar = this.mainFrame.locator('.cp-markdown-toolbar');
 
     // form
+    this.previewForm = this.mainFrame.getByRole('button', { name: 'Preview form', exact: true })
+    this.continue = this.secureFrame.getByRole('button', { name: 'Continue' })
     this.confirmCopy = this.secureFrame.getByRole('button', { name: 'Continue to public link' })
     this.publicLinkCopyConfirm = this.secureFrame.getByRole('button', { name: 'Copy public link' })
     this.copyPublicLink = this.mainFrame.getByRole('button', { name: 'Copy public link' });
@@ -234,7 +236,7 @@ export class FileActions {
 
     // kanban
     this.addBoard = this.mainFrame.locator('#kanban-addboard');
-    this.boardTitle = this.mainFrame.getByLabel('Title');
+    this.boardTitle = this.mainFrame.getByRole('textbox', { name: 'Title' })
     this.editDoneBoard = this.mainFrame.getByRole('banner').filter({ hasText: 'Done' }).getByLabel('Edit this board');
     this.addItem = this.mainFrame.locator('.kanban-title-button');
     this.editItem = this.mainFrame.locator('#kanban-edit');
