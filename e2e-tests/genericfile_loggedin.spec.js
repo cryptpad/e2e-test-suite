@@ -37,8 +37,8 @@ test.beforeEach(async ({ page, isMobile }, testInfo) => {
   }
 });
 
-const docNames = ['slide'];
-// const docNames = ['pad', 'code', 'slide', 'kanban', 'whiteboard', 'form', 'diagram', 'sheet', 'doc', 'presentation'];
+// const docNames = ['slide'];
+const docNames = ['pad', 'code', 'slide', 'kanban', 'whiteboard', 'form', 'diagram', 'sheet', 'doc', 'presentation'];
 
 docNames.forEach(function (name) {
   test(`loggedin - ${name} - create without owner`, async ({ page }) => {
@@ -447,41 +447,42 @@ docNames.forEach(function (name) {
       }
     });
 
-    // test(`loggedin - ${name} - share (link) - view and delete`, async ({ page, browser }) => {
-    //   try {
-    //     await fileActions.share(mobile);
-    //     await fileActions.clickLinkTab(mobile);
-    //     await fileActions.viewOnce.click({ timeout: 3000 });
-    //     await fileActions.createLink.waitFor();
-    //     await fileActions.createLink.click();
-    //     await fileActions.shareCopyLink.waitFor();
-    //     await fileActions.shareCopyLink.click();
+    test(`loggedin - ${name} - share (link) - view and delete`, async ({ page, browser }) => {
+      try {
+        await fileActions.share(mobile);
+        await fileActions.clickLinkTab(mobile);
+        await fileActions.viewOnce.click({ timeout: 3000 });
+        await fileActions.createLink.waitFor();
+        await fileActions.createLink.click();
+        await fileActions.shareCopyLink.waitFor();
+        await fileActions.shareCopyLink.click();
 
-    //     const clipboardText = await page.evaluate('navigator.clipboard.readText()');
+        const clipboardText = await page.evaluate('navigator.clipboard.readText()');
 
-    //     ///
-    //     const contextOne = await browser.newContext();
-    //     const page1 = await contextOne.newPage();
-    //     const fileActions1 = new FileActions(page1);
-    //     await page1.goto(`${clipboardText}`);
-    //     await page1.waitForTimeout(10000);
+        ///
+        const contextOne = await browser.newContext();
+        const page1 = await contextOne.newPage();
+        const fileActions1 = new FileActions(page1);
+        await page1.goto(`${clipboardText}`);
+        await page1.waitForTimeout(10000);
 
-    //     await fileActions1.viewAndDelete.waitFor();
-    //     await fileActions1.viewAndDelete.click();
-    //     await fileActions1.fileTitle(name).waitFor();
-    //     await expect(fileActions1.fileTitle(name)).toBeVisible();
-    //     await expect(fileActions1.docEditor).toBeVisible({ timeout: 60000 });
-    //     await page1.waitForTimeout(10000);
+        await fileActions1.viewAndDelete.waitFor();
+        await fileActions1.viewAndDelete.click();
+        await fileActions1.fileTitle(name).waitFor();
+        await expect(fileActions1.fileTitle(name)).toBeVisible();
+        await expect(fileActions1.readOnly).toBeVisible({ timeout: 60000 });
+        await expect(fileActions1.documentDestroyedByOwner).toBeVisible();
 
-    //     await page1.reload();
-    //     await fileActions1.destroyedByOwner.waitFor();
-    //     await expect(fileActions1.destroyedByOwner).toBeVisible();
+        await page1.waitForTimeout(10000);
 
-    //     await fileActions.toSuccess(`Can share link to ${name} (to view once and delete)`);
-    //   } catch (e) {
-    //     await fileActions.toFailure(e, `Can't share link to ${name} (to view once and delete)`);
-    //   }
-    // });
+        await page1.reload();
+        await fileActions1.documentWasDestroyed.waitFor();
+
+        await fileActions.toSuccess(`Can share link to ${name} (to view once and delete)`);
+      } catch (e) {
+        await fileActions.toFailure(e, `Can't share link to ${name} (to view once and delete)`);
+      }
+    });
 
     test(`loggedin - ${name} - enable and add to access list`, async ({ page, browser }) => {
       try {

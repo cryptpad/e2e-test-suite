@@ -254,13 +254,13 @@ test('loggedin - drive - toggle sidebar', async ({ page }) => {
     await fileActions.filesButton.click();
     await expect(fileActions.mainFrame.getByText('Search...')).toBeVisible();
     await expect(fileActions.mainFrame.getByText('Recent')).toBeVisible();
-    await expect(fileActions.driveSideBarItem('Drive').nth(3)).toBeVisible();
+    await expect(fileActions.driveSideBarItem('Drive').first()).toBeVisible();
     await expect(fileActions.driveSideBarItem('Templates').first()).toBeVisible();
     await expect(fileActions.driveSideBarItem('Trash').first()).toBeVisible();
     await fileActions.filesButton.click();
     await expect(fileActions.mainFrame.getByText('Search...')).toBeHidden();
     await expect(fileActions.mainFrame.getByText('Recent')).toBeHidden();
-    await expect(fileActions.driveSideBarItem('Drive').nth(3)).toBeHidden();
+    await expect(fileActions.driveSideBarItem('Drive').first()).toBeHidden();
     await expect(fileActions.driveSideBarItem('Templates').first()).toBeHidden();
     await expect(fileActions.driveSideBarItem('Trash').first()).toBeHidden();
 

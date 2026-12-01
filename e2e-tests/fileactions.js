@@ -390,6 +390,8 @@ export class FileActions {
     this.lostConnection = this.mainFrame.getByText(/^Your connnection to CryptPad/);
     this.uploadFile = this.mainFrame.getByRole('button', { name: 'Upload a new file to your' });
     this.uploadFileSecure = this.secureFrame.getByRole('button', { name: 'Upload a new file to your' });
+    this.documentDestroyedByOwner = this.mainFrame.getByText('This document has been')
+    this.documentWasDestroyed = this.mainFrame.getByText('This document was destroyed')
   }
 
   async moveToTrash () {

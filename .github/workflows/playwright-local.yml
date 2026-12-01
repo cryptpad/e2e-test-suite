@@ -124,7 +124,7 @@ jobs:
   desktop-chrome-staging:
     if: github.event.action == 'trigger-e2e-tests-staging'
     name: Desktop Chrome - staging branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 
@@ -228,7 +228,7 @@ jobs:
   desktop-chrome-test:
     if: github.event.action == 'trigger-e2e-tests-test'
     name: Desktop Chrome - test branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 
@@ -332,7 +332,7 @@ jobs:
   desktop-chrome-rc:
     if: github.event.action == 'trigger-e2e-tests-rc'
     name: Desktop Chrome - release candidate branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 
@@ -436,7 +436,7 @@ jobs:
   desktop-firefox-staging:
     if: github.event.action == 'trigger-e2e-tests-staging'
     name: Desktop Firefox - staging branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 
@@ -540,7 +540,7 @@ jobs:
   desktop-firefox-rc:
     if: github.event.action == 'trigger-e2e-tests-rc'
     name: Desktop Firefox - release candidate branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 
@@ -644,7 +644,7 @@ jobs:
   desktop-firefox-test:
     if: github.event.action == 'trigger-e2e-tests-test' 
     name: Desktop Firefox - test branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 
@@ -748,7 +748,7 @@ jobs:
   desktop-webkit-staging:
     if: github.event.action == 'trigger-e2e-tests-staging'
     name: Desktop Webkit - staging branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 
@@ -852,7 +852,7 @@ jobs:
   desktop-webkit-rc:
     if: github.event.action == 'trigger-e2e-tests-rc'
     name: Desktop Webkit - release candidate branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 
@@ -956,7 +956,7 @@ jobs:
   desktop-webkit-test:
     if: github.event.action == 'trigger-e2e-tests-test' 
     name: Desktop Webkit - test branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 
@@ -1060,7 +1060,7 @@ jobs:
   mobile-chrome-staging:
     if: github.event.action == 'trigger-e2e-tests-staging'
     name: Mobile Chrome - staging branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 
@@ -1164,7 +1164,7 @@ jobs:
   mobile-chrome-rc:
     if: github.event.action == 'trigger-e2e-tests-rc'
     name: Mobile Chrome - release candidate branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 
@@ -1268,7 +1268,7 @@ jobs:
   mobile-chrome-test:
     if: github.event.action == 'trigger-e2e-tests-test' 
     name: Mobile Chrome - test branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 
@@ -1372,7 +1372,7 @@ jobs:
   desktop-edge-staging:
     if: github.event.action == 'trigger-e2e-tests-staging'
     name: Desktop Edge - staging branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 
@@ -1476,7 +1476,7 @@ jobs:
   desktop-edge-rc:
     if: github.event.action == 'trigger-e2e-tests-rc'
     name: Desktop Edge - release candidate branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 
@@ -1580,7 +1580,7 @@ jobs:
   desktop-edge-test:
     if: github.event.action == 'trigger-e2e-tests-test' 
     name: Desktop Edge - test branch
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-24.04 
     steps:
       - name: Clone CryptPad repository
         env: 

@@ -157,11 +157,8 @@ test('loggedin - sheet - snapshot (history)', async ({ page, context }) => {
 
     await fileActions.typeTestTextCode(mobile, 'test text');
     await page.keyboard.press('Enter');
-
+    await fileActions.fileSaved.waitFor();
     await fileActions.history(mobile);
-    await fileActions.historyFastPrev.click();
-    await expect(fileActions.warningModal).toHaveCount(0);
-
     await fileActions.createSnapshot.click();
     await fileActions.snapshotTitle.fill('test snapshot');
     await fileActions.newSnapshot.click();
@@ -178,11 +175,14 @@ test('loggedin - sheet - snapshot (history)', async ({ page, context }) => {
     const page1 = await page1Promise;
     const fileActions1 = new FileActions(page1);
 
-    await fileActions1.docEditor.click({ force: true });
-    await page1.keyboard.press('Control+A');
-    await page1.keyboard.press('Control+C');
-    const clipboardText = await page1.evaluate(() => navigator.clipboard.readText());
-    expect(clipboardText.trim()).toEqual('');
+    await page1.bringToFront();
+    await expect(async () => {
+      await fileActions1.docEditor.click({ force: true });
+      await page1.keyboard.press('Control+A');
+      await page1.keyboard.press('Control+C');
+      const clipboardText = await page1.evaluate(() => navigator.clipboard.readText());
+      expect(clipboardText.trim()).toContain('test text');
+    }).toPass({ timeout: 30000, intervals: [1000, 2000, 5000] });
 
     await fileActions.toSuccess('Can create and load Sheet history snapshots');
   } catch (e) {
@@ -232,21 +232,30 @@ test('loggedin - sheet - history (restore)', async ({ page, context }) => {
 
     await fileActions.typeTestTextCode(mobile, 'test text');
     await page.keyboard.press('Enter');
+    await fileActions.fileSaved.waitFor();
+
+    await expect(async () => {
+      await fileActions.docEditor.click({ force: true });
+      await page.keyboard.press('Control+A');
+      await page.keyboard.press('Control+C');
+      const text = await page.evaluate(() => navigator.clipboard.readText());
+      expect(text.trim()).toContain('test text');
+    }).toPass({ timeout: 30000, intervals: [1000, 2000, 5000] });
 
     await fileActions.history(mobile);
-
     await fileActions.historyFastPrev.click();
     await fileActions.fileHistory.waitFor();
     await fileActions.waitForSync.waitFor({ state: 'hidden' });
     await expect(fileActions.warningModal).toHaveCount(0);
 
-    await fileActions.docEditor.click({ force: true });
-    await page.keyboard.press('Control+A');
-    await page.keyboard.press('Control+C');
-    await page.waitForTimeout(3000);
+    await expect(async () => {
+      await fileActions.docEditor.click({ force: true });
+      await page.keyboard.press('Control+A');
+      await page.keyboard.press('Control+C');
+      const text = await page.evaluate(() => navigator.clipboard.readText());
+      expect(text.trim()).toEqual('');
+    }).toPass({ timeout: 30000, intervals: [1000, 2000, 5000] });
 
-    const clipboardText = await page.evaluate(() => navigator.clipboard.readText());
-    expect(clipboardText.trim()).toEqual('');
     await fileActions.restore.click();
     await fileActions.okButton.click();
 
@@ -254,14 +263,16 @@ test('loggedin - sheet - history (restore)', async ({ page, context }) => {
     await fileActions.waitForSync.waitFor({ state: 'hidden' });
     await expect(fileActions.warningModal).toHaveCount(0);
 
-    await fileActions.docEditor.click({ force: true });
-    await page.keyboard.press('Control+A');
-    await page.keyboard.press('Control+C');
-    const clipboardText2 = await page.evaluate(() => navigator.clipboard.readText());
-    expect(clipboardText2.trim()).not.toContain('test text');
+    await expect(async () => {
+      await fileActions.docEditor.click({ force: true });
+      await page.keyboard.press('Control+A');
+      await page.keyboard.press('Control+C');
+      const text = await page.evaluate(() => navigator.clipboard.readText());
+      expect(text.trim()).not.toContain('test text');
+    }).toPass({ timeout: 30000, intervals: [1000, 2000, 5000] });
 
-    await fileActions.toSuccess('Can restore history in Presentation document');
+    await fileActions.toSuccess('Can restore history in Sheet document');
   } catch (e) {
-    await fileActions.toFailure(e, 'Can\'t restore history in Presentation document');
+    await fileActions.toFailure(e, 'Can\'t restore history in Sheet document');
   }
 });

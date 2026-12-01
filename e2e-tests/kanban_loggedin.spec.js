@@ -86,7 +86,6 @@ if (!mobile) {
       await page1.waitForTimeout(9000);
 
       await page1.close();
-      await (new StoreModal(fileActions)).dismissButton.click();
       await fileActions.addItem.first().click();
       await fileActions.editItem.fill('and some more test text by test user');
       await fileActions.editItem.press('Enter');
